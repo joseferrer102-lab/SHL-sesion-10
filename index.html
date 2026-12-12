@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesión 10: Señalamiento de Seguridad e Higiene — Edición Accesible ACACIA / UDL</title>
+    <style>
+        /* ==========================================================================
+           SISTEMA DE ACCESIBILIDAD UNIVERSAL (Guía ACACIA / UDL / WCAG 2.1 AAA)
+           - Tipografía sin gracias (Sans-Serif): Trebuchet MS (Sección 3.1 ACACIA)
+           - Tamaño base >= 20px (~15-22pt escalable hasta 28px; nunca < 14pt - Sección 3.2)
+           - Independencia del color: bordes, formas geométricas, símbolos y etiquetas (Sección 4.8 y 4.11)
+           ========================================================================== */
+        :root {
+            --bg-primary: #F8FAFC;
+            --bg-secondary: #FFFFFF;
+            --bg-accent: #EFF6FF;
+            --text-primary: #0F172A;
+            --text-secondary: #1E293B;
+            /* Paleta Institucional UADY / ACACIA Alto Contraste */
+            --brand-primary: #1E3A8A;      /* Azul marino profundo (Contraste > 10:1) */
+            --brand-acacia: #6B1D5C;       /* Púrpura institucional ACACIA (Contraste > 9:1) */
+            --brand-gold: #854D0E;         /* Dorado oscuro accesible (Contraste > 7:1) */
+            --status-ok-bg: #E0F2FE;
+            --status-ok-border: #0369A1;
+            --status-warn-bg: #FEF3C7;
+            --status-warn-border: #92400E;
+            --status-crit-bg: #FEE2E2;
+            --status-crit-border: #991B1B;
+            --border-color: #94A3B8;
+            --focus-ring: #6B1D5C;
+            --font-scale: 1;
+            --para-spacing: 1.25em;
+            --line-height: 1.65;
+            --font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', Verdana, sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0B1120;
+            --bg-secondary: #1E293B;
+            --bg-accent: #0F172A;
+            --text-primary: #F8FAFC;
+            --text-secondary: #E2E8F0;
+            --brand-primary: #7DD3FC;
+            --brand-acacia: #F0ABFC;
+            --brand-gold: #FDE047;
+            --status-ok-bg: #0C4A6E;
+            --status-ok-border: #7DD3FC;
+            --status-warn-bg: #451A03;
+            --status-warn-border: #FCD34D;
+            --status-crit-bg: #450A0A;
+            --status-crit-border: #FCA5A5;
+            --border-color: #64748B;
+            --focus-ring: #F0ABFC;
+        }
+
+        [data-theme="high-contrast"] {
+            --bg-primary: #000000;
+            --bg-secondary: #000000;
+            --bg-accent: #121212;
+            --text-primary: #FFFFFF;
+            --text-secondary: #FFFF00;
+            --brand-primary: #00FFFF;
+            --brand-acacia: #FFFF00;
+            --brand-gold: #00FFFF;
+            --status-ok-bg: #000000;
+            --status-ok-border: #00FFFF;
+            --status-warn-bg: #000000;
+            --status-warn-border: #FFFF00;
+            --status-crit-bg: #000000;
+            --status-crit-border: #FF6B6B;
+            --border-color: #FFFFFF;
+            --focus-ring: #FFFF00;
+        }
+
+        [data-dyslexic="true"] {
+            --font-family: 'Trebuchet MS', Verdana, Arial, sans-serif;
+            letter-spacing: 0.06em;
+            word-spacing: 0.14em;
+            --line-height: 1.85;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: calc(20px * var(--font-scale));
+            line-height: var(--line-height);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        /* Sección 4.12: Espaciado real entre párrafos mediante CSS sin líneas en blanco */
+        p {
+            margin-bottom: var(--para-spacing);
+        }
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Enlace de salto para navegación por teclado y lectores de pantalla */
+        .skip-link {
+            position: absolute;
+            top: -60px;
+            left: 0;
+            background: var(--brand-acacia);
+            color: #FFFFFF;
+            padding: 12px 20px;
+            z-index: 2000;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 0 0 8px 0;
+        }
+        .skip-link:focus {
+            top: 0;
+            outline: 4px solid var(--focus-ring);
+        }
+
+        /* Barra Superior de Accesibilidad */
+        .a11y-toolbar {
+            background-color: var(--bg-secondary);
+            border-bottom: 3px solid var(--brand-acacia);
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .btn-tool {
+            background-color: var(--bg-accent);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85em;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-tool:hover, .btn-tool:focus {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+            border-color: var(--brand-primary);
+        }
+
+        .btn-tool[aria-pressed="true"] {
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            border-color: var(--brand-acacia);
+        }
+
+        [data-theme="high-contrast"] .btn-tool[aria-pressed="true"],
+        [data-theme="dark"] .btn-tool[aria-pressed="true"] {
+            color: #000000;
+        }
+
+        /* Barra de progreso */
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-accent);
+        }
+        .progress-fill {
+            height: 100%;
+            width: 12.5%;
+            background: var(--brand-acacia);
+            transition: width 0.25s ease;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 4rem;
+        }
+
+        /* Encabezado Principal limpio sin tramas ni degradados (Sección 4.8) */
+        header.session-header {
+            background-color: var(--bg-secondary);
+            border: 3px solid var(--brand-acacia);
+            border-left: 12px solid var(--brand-acacia);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .unit-tag {
+            display: inline-block;
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            padding: 0.3rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.8em;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.75rem;
+        }
+
+        [data-theme="high-contrast"] .unit-tag,
+        [data-theme="dark"] .unit-tag {
+            color: #000000;
+        }
+
+        h1 {
+            font-size: 1.75em;
+            line-height: 1.25;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-size: 1.4em;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--brand-primary);
+            border-bottom: 3px solid var(--border-color);
+            padding-bottom: 0.4rem;
+        }
+
+        h3 {
+            font-size: 1.15em;
+            line-height: 1.35;
+            margin-bottom: 0.6rem;
+            color: var(--brand-acacia);
+        }
+
+        /* Navegación de Pestañas con soporte de teclado (Sección 6 ACACIA) */
+        nav.tabs-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background-color: var(--bg-secondary);
+            padding: 0.75rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+        }
+
+        .tab-btn {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            padding: 0.7rem 0.55rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.8em;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .tab-btn:hover, .tab-btn:focus {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+            border-color: var(--brand-acacia);
+        }
+
+        .tab-btn[aria-selected="true"] {
+            background-color: var(--brand-primary);
+            color: #FFFFFF;
+            border-color: var(--brand-primary);
+        }
+
+        [data-theme="high-contrast"] .tab-btn[aria-selected="true"],
+        [data-theme="dark"] .tab-btn[aria-selected="true"] {
+            color: #000000;
+        }
+
+        section.tab-panel {
+            display: none;
+        }
+        section.tab-panel.active {
+            display: block;
+        }
+
+        .content-card {
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .callout-box {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--brand-primary);
+            border-left: 8px solid var(--brand-primary);
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1.25rem 0;
+        }
+
+        .callout-warn {
+            background-color: var(--status-warn-bg);
+            border-color: var(--status-warn-border);
+            border-left-width: 8px;
+        }
+
+        .callout-ok {
+            background-color: var(--status-ok-bg);
+            border-color: var(--status-ok-border);
+            border-left-width: 8px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .item-card {
+            background-color: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-top: 6px solid var(--brand-acacia);
+            border-radius: 10px;
+            padding: 1.35rem;
+        }
+
+        .badge-label {
+            display: inline-block;
+            border: 2px solid var(--brand-primary);
+            color: var(--brand-primary);
+            font-weight: 700;
+            font-size: 0.75em;
+            padding: 0.15rem 0.55rem;
+            border-radius: 4px;
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+        }
+
+        /* Tablas Simples Bidimensionales (Secciones 4.2 y 4.5 ACACIA) */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.25rem 0;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table.accessible-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background-color: var(--bg-secondary);
+        }
+
+        table.accessible-table caption {
+            padding: 0.85rem 1rem;
+            font-weight: 700;
+            text-align: left;
+            background-color: var(--bg-accent);
+            border-bottom: 2px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        table.accessible-table th {
+            background-color: var(--brand-primary);
+            color: #FFFFFF;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            font-weight: 700;
+        }
+
+        [data-theme="high-contrast"] table.accessible-table th,
+        [data-theme="dark"] table.accessible-table th {
+            color: #000000;
+        }
+
+        table.accessible-table td {
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        table.accessible-table tbody tr:nth-child(even) {
+            background-color: var(--bg-primary);
+        }
+
+        /* Formularios y Controles Interactivos */
+        .field-block {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        select, input[type="text"], textarea {
+            width: 100%;
+            padding: 0.65rem;
+            border-radius: 8px;
+            border: 2px solid var(--text-primary);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9em;
+        }
+
+        select:focus, input[type="text"]:focus, textarea:focus {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .btn-action {
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            border: 2px solid var(--brand-acacia);
+            padding: 0.75rem 1.35rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.95em;
+            cursor: pointer;
+        }
+
+        [data-theme="high-contrast"] .btn-action,
+        [data-theme="dark"] .btn-action {
+            color: #000000;
+        }
+
+        .btn-action:hover, .btn-action:focus {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .feedback-panel {
+            margin-top: 1.15rem;
+            padding: 1.15rem;
+            border-radius: 8px;
+            border: 3px solid var(--brand-primary);
+            background-color: var(--bg-accent);
+            display: none;
+        }
+        .feedback-panel.show {
+            display: block;
+        }
+
+        ul.acacia-bullets, ol.acacia-list {
+            padding-left: 1.75rem;
+        }
+        ul.acacia-bullets li, ol.acacia-list li {
+            margin-bottom: 0.6rem;
+        }
+        ul.acacia-bullets li::marker, ol.acacia-list li::marker {
+            color: var(--brand-acacia);
+            font-weight: 700;
+        }
+
+        .panel-footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.25rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        kbd {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            padding: 0.1rem 0.45rem;
+            font-family: monospace;
+            font-size: 0.9em;
+            font-weight: 700;
+        }
+
+        .pipe-diagram-box {
+            border: 3px solid var(--text-primary);
+            border-radius: 10px;
+            padding: 1.25rem;
+            background-color: var(--bg-primary);
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 680px) {
+            body { font-size: calc(18px * var(--font-scale)); }
+        }
+    </style>
+</head>
+<body>
+    <a href="#contenido-principal" class="skip-link">Saltar directamente al contenido principal de la Sesión 10</a>
+
+    <!-- Barra Universal de Accesibilidad (WCAG / UDL / ACACIA) -->
+    <div class="a11y-toolbar" role="region" aria-label="Barra de herramientas de accesibilidad y personalización">
+        <div class="toolbar-group">
+            <span style="font-weight: 700; font-size: 0.85em;">Accesibilidad:</span>
+            <button type="button" class="btn-tool" id="btn-dec-font" aria-label="Disminuir tamaño de letra">A−</button>
+            <button type="button" class="btn-tool" id="btn-inc-font" aria-label="Aumentar tamaño de letra">A+</button>
+            <button type="button" class="btn-tool" id="btn-dyslexia" aria-pressed="false">Lectura Fácil (Dislexia)</button>
+            <button type="button" class="btn-tool" id="btn-theme">Contraste: Estándar</button>
+        </div>
+        <div class="toolbar-group">
+            <button type="button" class="btn-tool" id="btn-read" aria-label="Escuchar narración de la sección actual">🔊 Narrar sección</button>
+            <button type="button" class="btn-tool" id="btn-stop-read" style="display:none;" aria-label="Detener narración en voz alta">⏹ Detener voz</button>
+        </div>
+    </div>
+
+    <div class="progress-track" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="8" aria-label="Progreso de módulos de la Sesión 10">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <main id="contenido-principal" class="container">
+        <!-- Encabezado Único (Sección 4.3 ACACIA) -->
+        <header class="session-header">
+            <span class="unit-tag">Unidad III · Sesión 10 · Seguridad e Higiene Laboral (NOM-026-STPS-2008)</span>
+            <h1>Señalamiento de Seguridad e Higiene: Colores y Formas</h1>
+            <p>
+                <strong>Objetivo de aprendizaje:</strong> Al finalizar la sesión, el estudiante reconocerá los señalamientos de seguridad, como medio de prevención en los centros de trabajo, de acuerdo con la normatividad vigente.
+            </p>
+        </header>
+
+        <!-- Navegación entre las 8 secciones temáticas -->
+        <nav class="tabs-nav" role="tablist" aria-label="Secciones de la Sesión 10 (Use flechas izquierda y derecha para navegar)">
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="panel-1" tabindex="0">1. Colores de Seguridad</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">2. Formas Geométricas</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">3. Prohibición y Obligación</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-4" aria-selected="false" aria-controls="panel-4" tabindex="-1">4. Precaución</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-5" aria-selected="false" aria-controls="panel-5" tabindex="-1">5. Información y Discap.</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-6" aria-selected="false" aria-controls="panel-6" tabindex="-1">6. Tuberías y Fluidos</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-7" aria-selected="false" aria-controls="panel-7" tabindex="-1">7. Taller Señalización</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-8" aria-selected="false" aria-controls="panel-8" tabindex="-1">8. Guía ACACIA / UDL</button>
+        </nav>
+
+        <!-- ======================================================================
+             SECCIÓN 1: COLORES DE SEGURIDAD Y COLORES CONTRASTANTES
+             ====================================================================== -->
+        <section id="panel-1" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-1" tabindex="0">
+            <div class="content-card">
+                <h2>1. Colores de Seguridad, Significado e Indicaciones</h2>
+                <p>
+                    De acuerdo con la normatividad mexicana vigente (<strong>NOM-026-STPS-2008</strong>), los colores de seguridad comunican mensajes preventivos inmediatos y estandarizados en todos los centros de trabajo:
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 1. Colores de seguridad, significado y precisiones normativas</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Color de Seguridad</th>
+                                <th scope="col">Significado</th>
+                                <th scope="col">Indicaciones y Precisiones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td rowspan="3"><strong>ROJO</strong></td>
+                                <td><strong>Paro</strong></td>
+                                <td>Alto y dispositivos de desconexión para emergencias.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Prohibición</strong></td>
+                                <td>Señalamientos para prohibir acciones específicas.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Material, equipo y sistemas para combate de incendios</strong></td>
+                                <td>Ubicación y localización de los mismos e identificación de tuberías que conducen fluidos para el combate de incendios.</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="3"><strong>AMARILLO</strong></td>
+                                <td><strong>Advertencia de peligro</strong></td>
+                                <td>Atención, precaución, verificación e identificación de tuberías que conducen fluidos peligrosos.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Delimitación de áreas</strong></td>
+                                <td>Límites de áreas restringidas o de usos específicos.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Advertencia de peligro por radiaciones ionizantes</strong></td>
+                                <td>Señalamiento para indicar la presencia de material radiactivo.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>VERDE</strong></td>
+                                <td><strong>Condición segura</strong></td>
+                                <td>
+                                    <ul class="acacia-bullets">
+                                        <li>Identificación de tuberías que conducen fluidos de bajo riesgo.</li>
+                                        <li>Señalamientos para indicar salidas de emergencia, rutas de evacuación, zonas de seguridad y primeros auxilios, lugares de reunión, regaderas de emergencia y lavaojos, entre otros.</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>AZUL</strong></td>
+                                <td><strong>Obligación</strong></td>
+                                <td>Señalamientos para realizar una acción obligatoria a cumplir (y ubicación de instalaciones accesibles para personas con discapacidad).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>2. Tabla de Colores Contrastantes</h2>
+                <p>
+                    Para garantizar la legibilidad óptica de los símbolos y textos, cada color de seguridad debe combinarse exclusivamente con su color contrastante autorizado:
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 2. Correspondencia normativa entre color de seguridad y color de contraste</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Color de Seguridad</th>
+                                <th scope="col">Color de Contraste</th>
+                                <th scope="col">Regla Normativa Especial</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Rojo</strong></td>
+                                <td><strong>Blanco</strong></td>
+                                <td>Aplica en señales de paro, prohibición y equipos contra incendio.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Amarillo</strong></td>
+                                <td><strong>Negro</strong> / <strong>Magenta*</strong></td>
+                                <td><strong>*Nota importante:</strong> El <strong>magenta</strong> debe ser el color contrastante del amarillo de seguridad <strong>únicamente</strong> en el caso de la señal utilizada para indicar la presencia de <strong>radiaciones ionizantes</strong>.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Verde</strong></td>
+                                <td><strong>Blanco</strong></td>
+                                <td>Aplica en señales de evacuación, primeros auxilios, regaderas, lavaojos y tuberías de bajo riesgo.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Azul</strong></td>
+                                <td><strong>Blanco</strong></td>
+                                <td>Aplica en señales de acción obligatoria e instalaciones para personas con discapacidad.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <span>Sección 1 de 8</span>
+                <button type="button" class="btn-action" onclick="activateTab(2)">Continuar a Formas Geométricas →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 2: FORMAS GEOMÉTRICAS DE LAS SEÑALES DE SEGURIDAD E HIGIENE
+             ====================================================================== -->
+        <section id="panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-2" tabindex="0">
+            <div class="content-card">
+                <h2>Formas Geométricas de las Señales y su Significado Asociado</h2>
+                <p>
+                    La forma geométrica constituye el segundo código redundante (junto con el color) que permite identificar el propósito preventivo de cada señal incluso en condiciones de baja visibilidad o daltonismo:
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 3. Clasificación de las formas geométricas de las señales de seguridad e higiene</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Significado</th>
+                                <th scope="col">Descripción de Forma Geométrica</th>
+                                <th scope="col">Utilización</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Prohibición</strong></td>
+                                <td><strong>Círculo con banda circular y banda diametral oblicua a 45°</strong> con la horizontal (trazada de arriba hacia abajo de izquierda a derecha).</td>
+                                <td>Prohibición de una situación o acción susceptible de provocar un riesgo.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Obligación</strong></td>
+                                <td><strong>Círculo</strong> (sin banda diagonal).</td>
+                                <td>Descripción de una acción obligatoria a cumplir.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Precaución</strong></td>
+                                <td><strong>Triángulo equilátero.</strong> La base deberá ser paralela a la horizontal.</td>
+                                <td>Advertencia de un peligro presente.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Información</strong></td>
+                                <td><strong>Cuadrado o rectángulo.</strong> La relación de lados será como máximo <strong>1:2</strong>.</td>
+                                <td>Proporciona información para casos de emergencia, evacuación, combate de incendios o accesibilidad.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(1)">← Anterior: Colores de Seguridad</button>
+                <button type="button" class="btn-action" onclick="activateTab(3)">Continuar a Señales de Prohibición y Obligación →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 3: SEÑALES DE PROHIBICIÓN Y SEÑALES DE OBLIGACIÓN
+             ====================================================================== -->
+        <section id="panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-3" tabindex="0">
+            <div class="content-card">
+                <h2>1. Señales de Prohibición</h2>
+                <div class="callout-box">
+                    <span class="badge-label">Especificación de Diseño · Prohibición</span>
+                    <p>
+                        <strong>Características físicas:</strong> Denotan la prohibición de una acción susceptible de provocar un riesgo. Deben tener <strong>forma geométrica circular</strong>, <strong>fondo en color blanco</strong>, <strong>bandas circular y diagonal en color rojo</strong> y <strong>símbolo en color negro</strong>.
+                    </p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 4. Ejemplos normativos de señales de prohibición</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Indicación</th>
+                                <th scope="col">Contenido de Imagen del Símbolo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>PROHIBIDO FUMAR</strong></td>
+                                <td>Cigarrillo encendido (en color negro, cruzado por la banda diagonal roja).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>PROHIBIDO GENERAR LLAMA ABIERTA E INTRODUCIR OBJETOS INCANDESCENTES</strong></td>
+                                <td>Cerillo encendido (en color negro, cruzado por la banda diagonal roja).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>PROHIBIDO EL PASO</strong></td>
+                                <td>Silueta humana caminando (en color negro, cruzada por la banda diagonal roja).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>2. Señales de Obligación</h2>
+                <div class="callout-box">
+                    <span class="badge-label">Especificación de Diseño · Obligación</span>
+                    <p>
+                        <strong>Características físicas:</strong> Denotan una acción obligatoria a cumplir. Deben tener <strong>forma circular</strong>, <strong>fondo en color azul</strong> y <strong>símbolo en color blanco</strong>.
+                    </p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 5. Ejemplos normativos de señales de obligación (uso de EPP)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Indicación</th>
+                                <th scope="col">Contenido de Imagen del Símbolo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>USO OBLIGATORIO DE PROTECCIÓN AUDITIVA</strong></td>
+                                <td>Contorno de cabeza humana portando protección auditiva (conchas acústicas / orejeras en blanco).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>USO OBLIGATORIO DE PROTECCIÓN OCULAR</strong></td>
+                                <td>Contorno de cabeza humana portando anteojos de seguridad (en blanco).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>USO OBLIGATORIO DE CALZADO DE PROTECCIÓN</strong></td>
+                                <td>Un zapato/bota de protección (en blanco).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>USO OBLIGATORIO DE GUANTES DE PROTECCIÓN</strong></td>
+                                <td>Un par de guantes de protección (en blanco).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(2)">← Anterior: Formas Geométricas</button>
+                <button type="button" class="btn-action" onclick="activateTab(4)">Continuar a Señales de Precaución →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 4: SEÑALES DE PRECAUCIÓN
+             ====================================================================== -->
+        <section id="panel-4" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-4" tabindex="0">
+            <div class="content-card">
+                <h2>Señales de Precaución (Advertencia de Peligro)</h2>
+                <div class="callout-warn callout-box">
+                    <span class="badge-label">Especificación de Diseño · Precaución</span>
+                    <p>
+                        <strong>Características físicas:</strong> Indican precaución y advierten sobre algún riesgo presente. Deben tener <strong>forma geométrica triangular</strong> (triángulo equilátero con base horizontal), <strong>fondo en color amarillo</strong>, y <strong>banda de contorno y símbolo en color negro</strong> (excepción: magenta para radiaciones ionizantes).
+                    </p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 6. Ejemplos normativos de señales de precaución</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Indicación</th>
+                                <th scope="col">Contenido de Imagen del Símbolo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>INDICACIÓN GENERAL DE PRECAUCIÓN</strong></td>
+                                <td>Signo de admiración (<strong>!</strong>) en color negro dentro del triángulo amarillo.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>PRECAUCIÓN, SUSTANCIA TÓXICA</strong></td>
+                                <td>Cráneo humano de frente con dos huesos largos cruzados por detrás (en negro).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>PRECAUCIÓN, SUSTANCIAS CORROSIVAS</strong></td>
+                                <td>Una mano incompleta sobre la que una probeta derrama un líquido. En este símbolo puede agregarse una barra incompleta sobre la que otra probeta derrama un líquido.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(3)">← Anterior: Prohibición y Obligación</button>
+                <button type="button" class="btn-action" onclick="activateTab(5)">Continuar a Señales de Información y Discapacidad →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 5: SEÑALES DE INFORMACIÓN (EMERGENCIA, INCENDIO Y DISCAPACIDAD)
+             ====================================================================== -->
+        <section id="panel-5" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-5" tabindex="0">
+            <div class="content-card">
+                <h2>1. Señales de Información para Salidas de Emergencia y Primeros Auxilios</h2>
+                <div class="callout-ok callout-box">
+                    <span class="badge-label">Especificación · Emergencia y Primeros Auxilios</span>
+                    <p>
+                        <strong>Características físicas:</strong> Deben tener <strong>forma geométrica rectangular o cuadrada</strong>, <strong>fondo en color verde</strong> y <strong>símbolo (y, en su caso, flecha direccional) en color blanco</strong>. La flecha direccional podrá omitirse en el caso de que el señalamiento se encuentre en la proximidad inmediata del elemento señalizado.
+                    </p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 7. Señales de información en color verde (emergencia, evacuación y primeros auxilios)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Indicación</th>
+                                <th scope="col">Contenido de Imagen del Símbolo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>UBICACIÓN DE UNA SALIDA DE EMERGENCIA</strong></td>
+                                <td>Silueta humana avanzando hacia una salida en el sentido requerido. Opcionalmente puede adicionar la flecha direccional y el texto <em>"SALIDA DE EMERGENCIA"</em>.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>UBICACIÓN DE RUTA DE EVACUACIÓN</strong></td>
+                                <td>Flecha indicando el sentido requerido y, en su caso, el número de la ruta de evacuación. Opcionalmente puede contener el texto <em>"RUTA DE EVACUACIÓN"</em>.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>UBICACIÓN DE UNA REGADERA DE EMERGENCIA</strong></td>
+                                <td>Silueta humana bajo una regadera y flecha direccional en blanco.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>UBICACIÓN DE ESTACIONES Y BOTIQUÍN DE PRIMEROS AUXILIOS</strong></td>
+                                <td>Cruz griega (+ en blanco) y flecha direccional.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>UBICACIÓN DE UN LAVAOJOS</strong></td>
+                                <td>Contorno de cabeza humana inclinada sobre un chorro de agua de un lavaojos, y flecha direccional.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>2. Señales de Información para Equipo Contra Incendio</h2>
+                <p>
+                    <strong>Características físicas:</strong> Deben tener <strong>forma cuadrada o rectangular</strong>, <strong>fondo en color rojo</strong>, <strong>símbolo y, en su caso, flecha direccional en color blanco</strong>.
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 8. Señales de información en color rojo para combate de incendios</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Indicación</th>
+                                <th scope="col">Contenido de Imagen del Símbolo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>UBICACIÓN DE UN EXTINTOR</strong></td>
+                                <td>Silueta de un extintor con flecha direccional opcional, en el sentido requerido (en blanco sobre fondo rojo).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>UBICACIÓN DE UN HIDRANTE</strong></td>
+                                <td>Silueta de un hidrante / manguera contra incendio con flecha direccional (en blanco sobre fondo rojo).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>3. Señal que Indica la Ubicación de Instalaciones para Personas con Discapacidad</h2>
+                <p>
+                    <strong>Características físicas:</strong> Debe tener <strong>forma geométrica rectangular o cuadrada</strong>, <strong>fondo en color azul</strong> y <strong>símbolo en color blanco</strong>.
+                </p>
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 9. Señalización de accesibilidad universal en centros de trabajo</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Indicación</th>
+                                <th scope="col">Contenido de Imagen del Símbolo y Regla de Combinación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>UBICACIÓN DE RUTAS, ESPACIOS O SERVICIOS ACCESIBLES PARA PERSONAS CON DISCAPACIDAD</strong></td>
+                                <td>Figura humana estilizada en silla de ruedas (en blanco sobre fondo azul).<br><strong>Nota normativa:</strong> Para identificar rutas, espacios o servicios a utilizarse por personas con discapacidad en caso de emergencia, este señalamiento podrá utilizarse en <strong>combinación con cualquier otro</strong> de los establecidos en esta Norma (por ejemplo, junto con Ruta de Evacuación o Salida de Emergencia).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(4)">← Anterior: Señales de Precaución</button>
+                <button type="button" class="btn-action" onclick="activateTab(6)">Continuar a Tuberías y Fluidos →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 6: IDENTIFICACIÓN DE RIESGOS POR FLUIDOS CONDUCIDOS EN TUBERÍAS
+             ====================================================================== -->
+        <section id="panel-6" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-6" tabindex="0">
+            <div class="content-card">
+                <h2>1. Código de Colores para Fluidos Conducidos en Tuberías</h2>
+                <div class="callout-warn callout-box">
+                    <span class="badge-label">Criterio Técnico de Clasificación · NOM-018-STPS</span>
+                    <p>
+                        <strong>Importante:</strong> Para definir si un fluido conducido por tubería es peligroso, se deberán consultar las <strong>Hojas de Datos de Seguridad (HDS)</strong> conforme a lo establecido en la normatividad vigente (referencia original en diapositiva: NOM-018-STPS-2000 / vigente NOM-018-STPS-2015).
+                    </p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 10. Colores de seguridad para identificación de tuberías</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Color de Seguridad</th>
+                                <th scope="col">Significado en Tuberías</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Rojo</strong></td>
+                                <td>Identificación de fluidos para el <strong>combate de incendio</strong> conducidos por tubería.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Amarillo</strong></td>
+                                <td>Identificación de <strong>fluidos peligrosos</strong> conducidos por tubería (corrosivos, tóxicos, inflamables, a alta presión o temperatura extrema).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Verde</strong></td>
+                                <td>Identificación de <strong>fluidos de bajo riesgo</strong> conducidos por tubería (ej. agua potable, aire comprimido de baja presión).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>2. Elementos Obligatorios del Señalamiento en Tuberías</h2>
+                <p>
+                    Los diagramas de las últimas diapositivas de la Sesión 10 muestran que toda identificación de tubería se compone de <strong>cuatro elementos visuales integrados</strong>:
+                </p>
+                <ol class="acacia-list">
+                    <li><strong>Color de seguridad:</strong> Banda o pintura base sobre la tubería (Rojo, Amarillo o Verde).</li>
+                    <li><strong>Color contrastante:</strong> Blanco (para rojo y verde) o Negro (para amarillo), empleado en la leyenda y las flechas.</li>
+                    <li><strong>Leyenda:</strong> Nombre claro del fluido conducido (ej. <em>"ÁCIDO SULFÚRICO"</em>, <em>"AGUA CONTRA INCENDIO"</em>, <em>"AGUA POTABLE"</em>).</li>
+                    <li><strong>Dirección del fluido:</strong> Flechas pintadas o adheridas que indican el sentido exacto en que fluye la sustancia dentro de la tubería.</li>
+                </ol>
+
+                <div class="pipe-diagram-box" role="img" aria-label="Representación textual estructurada de una tubería identificada con color de seguridad, flecha de dirección en color contrastante y leyenda del fluido">
+                    <p><strong>Esquema Estructural de Identificación de Tubería:</strong></p>
+                    <p style="font-family: monospace; font-size: 0.95em;">
+                        [ Color de Seguridad (Rojo / Amarillo / Verde) ] &nbsp; ➔ (Dirección del fluido en color contrastante) &nbsp; <strong>[ LEYENDA: NOMBRE DEL FLUIDO ]</strong> &nbsp; ➔ (Dirección del fluido)
+                    </p>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(5)">← Anterior: Información y Discapacidad</button>
+                <button type="button" class="btn-action" onclick="activateTab(7)">Continuar al Taller de Señalización →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 7: TALLER DE RECONOCIMIENTO DE SEÑALAMIENTO NORMATIVO
+             ====================================================================== -->
+        <section id="panel-7" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-7" tabindex="0">
+            <div class="content-card">
+                <h2>Taller de Diseño y Reconocimiento de Señales (NOM-026-STPS-2008)</h2>
+                <p>
+                    Selecciona una situación de riesgo o instalación en un centro de trabajo para verificar la <strong>forma geométrica</strong>, el <strong>color de seguridad</strong>, el <strong>color contrastante</strong> y el <strong>símbolo</strong> exigidos por la norma:
+                </p>
+
+                <div class="callout-box">
+                    <div class="field-block">
+                        <label for="sel-senal-caso">Selecciona el requerimiento de señalización del centro de trabajo:</label>
+                        <select id="sel-senal-caso">
+                            <option value="">-- Elige un requerimiento operativo --</option>
+                            <option value="radiacion">1. Advertir la presencia de material con radiaciones ionizantes</option>
+                            <option value="lavaojos">2. Indicar la ubicación de una regadera de emergencia y un lavaojos en laboratorio</option>
+                            <option value="guantes">3. Exigir el uso obligatorio de guantes de protección en área de reactivos</option>
+                            <option value="llama">4. Prohibir generar llama abierta e introducir objetos incandescentes en almacén de solventes</option>
+                            <option value="tuberia_acido">5. Identificar una tubería que conduce ácido clorhídrico concentrado</option>
+                            <option value="extintor">6. Señalizar la ubicación de un extintor portátil</option>
+                            <option value="discapacidad">7. Señalizar una ruta de evacuación accesible para personas con discapacidad</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="btn-action" onclick="evaluarSenal()">Verificar Especificación Normativa</button>
+                    <div id="fb-senal" class="feedback-panel" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(6)">← Anterior: Tuberías y Fluidos</button>
+                <button type="button" class="btn-action" onclick="activateTab(8)">Ver Guía ACACIA / UDL →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 8: CUMPLIMIENTO DE PAUTAS ACACIA / UDL / WCAG
+             ====================================================================== -->
+        <section id="panel-8" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-8" tabindex="0">
+            <div class="content-card">
+                <h2>Configuración de Accesibilidad Digital (Pautas ACACIA / WCAG)</h2>
+                <p>
+                    Este recurso web HTML5 ha sido diseñado siguiendo los criterios de accesibilidad digital del Proyecto ACACIA y los estándares WCAG 2.1 AAA:
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 11. Verificación de criterios de accesibilidad digital aplicados a la Sesión 10</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Criterio ACACIA / WCAG</th>
+                                <th scope="col">Implementación Técnica en este Recurso</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Independencia del color (Sección 4.8 y 4.11 ACACIA)</strong></td>
+                                <td>Dado que la Sesión 10 trata precisamente sobre códigos de color en seguridad, cada señal se describe explícitamente por su <strong>forma geométrica</strong>, <strong>color de fondo</strong>, <strong>color contrastante</strong> y <strong>descripción textual del pictograma</strong>.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tipografía sin gracias y tamaño mínimo (&ge;14 pt)</strong></td>
+                                <td>Fuente <code>Trebuchet MS</code> en tamaño base de 20 px escalable mediante controles <code>A−</code> y <code>A+</code>, con opción de espaciado ampliado para dislexia.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tablas bidimensionales estructuradas</strong></td>
+                                <td>Todas las tablas normativas (colores, contrastes, formas, prohibición, obligación, precaución, emergencia, incendio, discapacidad y tuberías) utilizan encabezados <code>&lt;th scope="col"&gt;</code>.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Navegación por teclado y síntesis de voz</strong></td>
+                                <td>Control total con <kbd>Tab</kbd>, <kbd>Flecha Izquierda</kbd> / <kbd>Flecha Derecha</kbd> entre pestañas y atajo <kbd>Alt</kbd>+<kbd>L</kbd> para narración en voz alta.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(7)">← Anterior: Taller Señalización</button>
+                <button type="button" class="btn-action" onclick="activateTab(1)">↻ Volver a la Sección 1</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const totalTabs = 8;
+        const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+
+        function activateTab(tabIndex) {
+            stopSpeech();
+            for (let i = 1; i <= totalTabs; i++) {
+                const panel = document.getElementById(`panel-${i}`);
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const isSelected = (i === tabIndex);
+
+                panel.classList.toggle('active', isSelected);
+                btn.setAttribute('aria-selected', isSelected);
+                btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+            }
+
+            const progressFill = document.getElementById('progress-fill');
+            const progressTrack = progressFill.parentElement;
+            progressFill.style.width = `${(tabIndex / totalTabs) * 100}%`;
+            progressTrack.setAttribute('aria-valuenow', tabIndex);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Navegación por teclado en pestañas
+        tabButtons.forEach((btn, idx) => {
+            btn.addEventListener('click', () => activateTab(idx + 1));
+            btn.addEventListener('keydown', (e) => {
+                let targetIdx = null;
+                if (e.key === 'ArrowRight') {
+                    targetIdx = (idx + 1) % totalTabs;
+                } else if (e.key === 'ArrowLeft') {
+                    targetIdx = (idx - 1 + totalTabs) % totalTabs;
+                } else if (e.key === 'Home') {
+                    targetIdx = 0;
+                } else if (e.key === 'End') {
+                    targetIdx = totalTabs - 1;
+                }
+                if (targetIdx !== null) {
+                    e.preventDefault();
+                    activateTab(targetIdx + 1);
+                    tabButtons[targetIdx].focus();
+                }
+            });
+        });
+
+        // Escalado de fuente accesible
+        let currentScale = 1;
+        document.getElementById('btn-inc-font').addEventListener('click', () => {
+            if (currentScale < 1.45) {
+                currentScale = Math.round((currentScale + 0.1) * 10) / 10;
+                document.documentElement.style.setProperty('--font-scale', currentScale);
+            }
+        });
+
+        document.getElementById('btn-dec-font').addEventListener('click', () => {
+            if (currentScale > 0.85) {
+                currentScale = Math.round((currentScale - 0.1) * 10) / 10;
+                document.documentElement.style.setProperty('--font-scale', currentScale);
+            }
+        });
+
+        // Modo Lectura Fácil / Dislexia
+        const btnDyslexia = document.getElementById('btn-dyslexia');
+        btnDyslexia.addEventListener('click', () => {
+            const active = btnDyslexia.getAttribute('aria-pressed') === 'true';
+            btnDyslexia.setAttribute('aria-pressed', !active);
+            if (!active) {
+                document.documentElement.setAttribute('data-dyslexic', 'true');
+            } else {
+                document.documentElement.removeAttribute('data-dyslexic');
+            }
+        });
+
+        // Selector de contraste
+        const themeList = ['standard', 'dark', 'high-contrast'];
+        const themeNames = ['Contraste: Estándar', 'Contraste: Oscuro', 'Contraste: Alto AAA'];
+        let themeIdx = 0;
+
+        document.getElementById('btn-theme').addEventListener('click', (e) => {
+            themeIdx = (themeIdx + 1) % themeList.length;
+            const selected = themeList[themeIdx];
+            if (selected === 'standard') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', selected);
+            }
+            e.target.textContent = themeNames[themeIdx];
+        });
+
+        // Narración en Voz Alta (Web Speech API)
+        const btnRead = document.getElementById('btn-read');
+        const btnStopRead = document.getElementById('btn-stop-read');
+
+        function stopSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            btnRead.style.display = 'inline-flex';
+            btnStopRead.style.display = 'none';
+        }
+
+        function startSpeech() {
+            if (!('speechSynthesis' in window)) {
+                alert('Este navegador no dispone de síntesis de voz.');
+                return;
+            }
+            stopSpeech();
+            const activePanel = document.querySelector('.tab-panel.active');
+            const utterance = new SpeechSynthesisUtterance(activePanel.innerText);
+            utterance.lang = 'es-MX';
+            utterance.rate = 0.95;
+            utterance.onend = stopSpeech;
+            utterance.onerror = stopSpeech;
+
+            btnRead.style.display = 'none';
+            btnStopRead.style.display = 'inline-flex';
+            window.speechSynthesis.speak(utterance);
+        }
+
+        btnRead.addEventListener('click', startSpeech);
+        btnStopRead.addEventListener('click', stopSpeech);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.altKey && (e.key === 'l' || e.key === 'L')) {
+                e.preventDefault();
+                if (btnStopRead.style.display === 'inline-flex') {
+                    stopSpeech();
+                } else {
+                    startSpeech();
+                }
+            }
+        });
+
+        // Taller de reconocimiento de señalamientos
+        function evaluarSenal() {
+            const val = document.getElementById('sel-senal-caso').value;
+            const fb = document.getElementById('fb-senal');
+            fb.classList.add('show');
+
+            const senales = {
+                radiacion: '<strong>Tipo:</strong> Señal de Precaución (Advertencia de peligro por radiaciones ionizantes).<br><strong>Forma geométrica:</strong> Triángulo equilátero con base paralela a la horizontal.<br><strong>Colores:</strong> Fondo <strong>Amarillo</strong> de seguridad con símbolo (trébol radiactivo) y contorno en color contrastante <strong>Magenta</strong> (único caso normativo donde el amarillo lleva contraste magenta en lugar de negro).',
+                lavaojos: '<strong>Tipo:</strong> Señal de Información (Condición segura / primeros auxilios).<br><strong>Forma geométrica:</strong> Cuadrada o rectangular (relación máxima de lados 1:2).<br><strong>Colores:</strong> Fondo <strong>Verde</strong> con símbolo (silueta bajo regadera / cabeza inclinada sobre chorro de agua) y flecha direccional en color contrastante <strong>Blanco</strong>.',
+                guantes: '<strong>Tipo:</strong> Señal de Obligación.<br><strong>Forma geométrica:</strong> Círculo.<br><strong>Colores:</strong> Fondo <strong>Azul</strong> con símbolo (un par de guantes) en color contrastante <strong>Blanco</strong>.',
+                llama: '<strong>Tipo:</strong> Señal de Prohibición.<br><strong>Forma geométrica:</strong> Círculo con banda circular y banda diametral oblicua a 45°.<br><strong>Colores:</strong> Fondo <strong>Blanco</strong>, bandas circular y diagonal en <strong>Rojo</strong>, y símbolo (cerillo encendido) en <strong>Negro</strong>.',
+                tuberia_acido: '<strong>Identificación en Tubería:</strong> Fluido peligroso (verificado mediante su Hoja de Datos de Seguridad).<br><strong>Colores:</strong> Color de seguridad <strong>Amarillo</strong> con leyenda (<em>"ÁCIDO CLORHÍDRICO"</em>) y flechas de dirección del fluido en color contrastante <strong>Negro</strong>.',
+                extintor: '<strong>Tipo:</strong> Señal de Información para Equipo Contra Incendio.<br><strong>Forma geométrica:</strong> Cuadrada o rectangular.<br><strong>Colores:</strong> Fondo <strong>Rojo</strong> con silueta de extintor y flecha direccional opcional en color contrastante <strong>Blanco</strong>.',
+                discapacidad: '<strong>Tipo:</strong> Señal de Información para Personas con Discapacidad combinada con Evacuación.<br><strong>Forma geométrica:</strong> Cuadrada o rectangular.<br><strong>Colores y regla:</strong> Fondo <strong>Azul</strong> con figura humana estilizada en silla de ruedas en <strong>Blanco</strong>, utilizada en combinación con el señalamiento verde de <em>Ruta de Evacuación</em>.'
+            };
+
+            fb.innerHTML = senales[val] || '<strong>[Selección pendiente]</strong> Elige un requerimiento operativo de la lista para visualizar su especificación normativa.';
+        }
+    </script>
+</body>
+</html>
